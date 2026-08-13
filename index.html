@@ -1,0 +1,2865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CYBER SHIELD // SOC ARENA</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#020812;
+    --panel:#061323;
+    --panel2:#091a2d;
+    --line:#123b5c;
+    --blue:#159cff;
+    --cyan:#00e5ff;
+    --green:#00ff9d;
+    --red:#ff3158;
+    --yellow:#ffd43b;
+    --purple:#9d6cff;
+    --white:#e8f6ff;
+    --muted:#66869c;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    background:
+        radial-gradient(circle at 50% 0%,#103b60 0%,#061322 35%,#02050a 100%);
+    color:var(--white);
+    font-family:"Courier New",monospace;
+    overflow-x:hidden;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+/* ================= START ================= */
+
+#startScreen{
+    position:fixed;
+    inset:0;
+    z-index:5000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:
+        linear-gradient(#020812f7,#020812fa),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 3px,
+            #159cff08 4px
+        );
+}
+
+.boot{
+    width:min(800px,100%);
+    max-height:95vh;
+    overflow:auto;
+    padding:35px 28px;
+    background:#061323f5;
+    border:1px solid var(--blue);
+    box-shadow:
+        0 0 60px #159cff35,
+        inset 0 0 60px #159cff0b;
+}
+
+.logo{
+    text-align:center;
+    font-size:clamp(40px,10vw,76px);
+    font-weight:bold;
+    color:var(--blue);
+    text-shadow:
+        0 0 12px var(--blue),
+        0 0 45px #159cff55;
+}
+
+.logo span{
+    color:white;
+}
+
+.sub{
+    text-align:center;
+    color:#78a9c8;
+    letter-spacing:4px;
+    font-size:11px;
+    margin-top:8px;
+}
+
+.bootText{
+    max-width:650px;
+    margin:25px auto;
+    color:#8eabc0;
+    font-size:12px;
+    line-height:1.8;
+    text-align:center;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+    margin:20px 0;
+}
+
+.feature{
+    padding:13px;
+    background:#08192b;
+    border:1px solid #164465;
+    color:#9bbbd0;
+    font-size:10px;
+    line-height:1.6;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    min-width:210px;
+    padding:15px 20px;
+    background:#061a2c;
+    color:var(--blue);
+    border:1px solid var(--blue);
+    font-weight:bold;
+    font-size:13px;
+}
+
+.btn:hover{
+    background:var(--blue);
+    color:#00101d;
+    box-shadow:0 0 30px var(--blue);
+}
+
+.btn.secondary{
+    border-color:#315675;
+    color:#8caec5;
+}
+
+.warning{
+    text-align:center;
+    color:#527187;
+    font-size:9px;
+    margin-top:17px;
+}
+
+/* ================= GAME ================= */
+
+#game{
+    display:none;
+    width:100%;
+    min-height:100vh;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 15px;
+    background:#040c17;
+    border-bottom:1px solid var(--line);
+    box-shadow:0 5px 25px #0008;
+}
+
+.brand{
+    color:var(--blue);
+    font-size:13px;
+    font-weight:bold;
+}
+
+.live{
+    color:var(--green);
+    font-size:9px;
+    margin-top:4px;
+}
+
+.live:before{
+    content:"●";
+    margin-right:5px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:.2}
+}
+
+.stats{
+    display:flex;
+    gap:14px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.stats b{
+    color:white;
+}
+
+.topButton{
+    padding:8px 11px;
+    background:#08182a;
+    color:#8eb4cf;
+    border:1px solid var(--line);
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:245px minmax(450px,1fr) 340px;
+    height:calc(100vh - 64px);
+}
+
+/* ================= SIDES ================= */
+
+.left,
+.right{
+    background:#040b14;
+    padding:13px;
+    overflow:auto;
+}
+
+.left{
+    border-right:1px solid var(--line);
+}
+
+.right{
+    border-left:1px solid var(--line);
+}
+
+.title{
+    color:#d9efff;
+    font-size:10px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:7px;
+    margin-bottom:10px;
+}
+
+.meter{
+    margin-bottom:14px;
+}
+
+.meterTop{
+    display:flex;
+    justify-content:space-between;
+    color:#7391a5;
+    font-size:9px;
+    margin-bottom:5px;
+}
+
+.meterTop b{
+    color:white;
+}
+
+.bar{
+    height:9px;
+    background:#0c1824;
+    border:1px solid #1b3b56;
+}
+
+.fill{
+    height:100%;
+    transition:.3s;
+}
+
+.green{
+    background:var(--green);
+    box-shadow:0 0 10px var(--green);
+}
+
+.red{
+    background:var(--red);
+    box-shadow:0 0 10px var(--red);
+}
+
+.blue{
+    background:var(--blue);
+    box-shadow:0 0 10px var(--blue);
+}
+
+.rank{
+    padding:12px;
+    margin:16px 0;
+    background:#08182a;
+    border:1px solid var(--line);
+}
+
+.rankName{
+    color:var(--cyan);
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.xpSmall{
+    color:#607e94;
+    font-size:9px;
+}
+
+.tool,
+.action{
+    width:100%;
+    padding:10px;
+    margin:3px 0;
+    background:#081727;
+    border:1px solid #234964;
+    color:#a7c6d9;
+    font-size:10px;
+    text-align:left;
+}
+
+.tool:hover,
+.action:hover{
+    color:white;
+    border-color:var(--blue);
+    background:#0b2035;
+}
+
+.hint{
+    border-color:#705e20;
+    color:var(--yellow);
+}
+
+/* ================= CENTER ================= */
+
+.center{
+    position:relative;
+    overflow:hidden;
+    background:
+        linear-gradient(#159cff08 1px,transparent 1px),
+        linear-gradient(90deg,#159cff08 1px,transparent 1px);
+    background-size:35px 35px;
+}
+
+.centerHeader{
+    height:42px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 12px;
+    background:#061321ed;
+    border-bottom:1px solid var(--line);
+    color:#7897ad;
+    font-size:9px;
+}
+
+/* ================= MAP ================= */
+
+.map{
+    position:absolute;
+    inset:42px 0 0;
+}
+
+.node{
+    position:absolute;
+    width:82px;
+    height:60px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:#071626;
+    border:1px solid #315a76;
+    color:#7695aa;
+    font-size:8px;
+    transition:.3s;
+}
+
+.node strong{
+    color:white;
+    font-size:14px;
+    margin-bottom:3px;
+}
+
+.node.safe{
+    border-color:var(--green);
+    color:var(--green);
+    box-shadow:0 0 20px #00ff9d30;
+}
+
+.node.danger{
+    border-color:var(--red);
+    color:var(--red);
+    box-shadow:0 0 25px #ff315855;
+    animation:danger 1s infinite;
+}
+
+.node.scan{
+    border-color:var(--yellow);
+    color:var(--yellow);
+}
+
+@keyframes danger{
+    50%{
+        box-shadow:0 0 38px #ff315899;
+    }
+}
+
+.connection{
+    position:absolute;
+    height:1px;
+    background:#1a567b;
+    transform-origin:left center;
+    opacity:.65;
+}
+
+.packet{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 12px var(--cyan);
+    animation:packet 2s linear infinite;
+}
+
+@keyframes packet{
+    from{transform:translateX(0)}
+    to{transform:translateX(180px)}
+}
+
+/* ================= SERVER ================= */
+
+.server{
+    position:absolute;
+    width:185px;
+    height:130px;
+    left:50%;
+    bottom:35px;
+    transform:translateX(-50%);
+    background:#041321;
+    border:2px solid var(--blue);
+    box-shadow:0 0 40px #159cff35;
+    z-index:10;
+}
+
+.serverHead{
+    padding:8px;
+    border-bottom:1px solid var(--blue);
+    color:#9fd8ff;
+    font-size:10px;
+}
+
+.serverBody{
+    padding:10px;
+    color:#7897ad;
+    font-size:9px;
+    line-height:1.8;
+}
+
+.online{
+    color:var(--green);
+}
+
+.dangerText{
+    color:var(--red);
+}
+
+/* ================= INCIDENT ================= */
+
+#incidentCard{
+    position:absolute;
+    z-index:100;
+    top:55px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(650px,92%);
+    padding:13px;
+    background:#050d17f7;
+    border:1px solid var(--red);
+    box-shadow:0 0 40px #ff315825;
+}
+
+.incidentHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.incidentName{
+    color:var(--red);
+    font-weight:bold;
+    font-size:12px;
+}
+
+.severity{
+    color:var(--red);
+    border:1px solid var(--red);
+    padding:4px 7px;
+    font-size:8px;
+}
+
+.incidentDesc{
+    color:#8ca8bb;
+    font-size:9px;
+    line-height:1.6;
+    margin-top:8px;
+}
+
+.attackTimer{
+    margin-top:9px;
+    height:6px;
+    background:#211116;
+}
+
+.attackFill{
+    width:100%;
+    height:100%;
+    background:var(--red);
+    box-shadow:0 0 8px var(--red);
+}
+
+/* ================= EVIDENCE ================= */
+
+.evidence{
+    border:1px solid var(--line);
+    background:#02070d;
+    padding:9px;
+    margin-bottom:12px;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:72px 1fr;
+    gap:5px;
+    margin-bottom:7px;
+    font-size:8px;
+}
+
+.row span:first-child{
+    color:#45677c;
+}
+
+.row span:last-child{
+    color:#a9c8da;
+    word-break:break-word;
+}
+
+/* ================= LOG ================= */
+
+.log{
+    height:180px;
+    overflow:auto;
+    border:1px solid var(--line);
+    background:#02070d;
+    padding:8px;
+    font-size:8px;
+}
+
+.logLine{
+    margin-bottom:7px;
+    line-height:1.4;
+}
+
+.time{
+    color:#36576b;
+}
+
+.good{
+    color:var(--green);
+}
+
+.bad{
+    color:var(--red);
+}
+
+.info{
+    color:var(--cyan);
+}
+
+.warn{
+    color:var(--yellow);
+}
+
+/* ================= QUIZ ================= */
+
+#quiz{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:8000;
+    background:#000d;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.quizBox{
+    width:min(650px,100%);
+    max-height:90vh;
+    overflow:auto;
+    padding:25px;
+    background:#071525;
+    border:1px solid var(--purple);
+    box-shadow:0 0 60px #9d6cff30;
+}
+
+.quizTitle{
+    color:var(--purple);
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.quizMode{
+    color:#718da2;
+    font-size:9px;
+    margin-bottom:15px;
+}
+
+.quizQuestion{
+    color:white;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:18px;
+}
+
+.quizOption{
+    width:100%;
+    padding:12px;
+    margin:5px 0;
+    background:#081827;
+    border:1px solid #294b64;
+    color:#a9c8da;
+    text-align:left;
+}
+
+.quizOption:hover{
+    border-color:var(--purple);
+    color:white;
+}
+
+.quizOption.correct{
+    border-color:var(--green);
+    color:var(--green);
+}
+
+.quizOption.wrong{
+    border-color:var(--red);
+    color:var(--red);
+}
+
+.quizFooter{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+}
+
+.quizFooter button{
+    flex:1;
+    padding:10px;
+    background:#071727;
+    border:1px solid #294b64;
+    color:#9db9c9;
+}
+
+/* ================= GIFT ================= */
+
+#gift{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    align-items:center;
+    justify-content:center;
+    background:#000d;
+    padding:20px;
+}
+
+.giftBox{
+    width:min(520px,100%);
+    padding:35px 25px;
+    text-align:center;
+    background:#071525;
+    border:1px solid var(--yellow);
+    box-shadow:0 0 70px #ffd43b35;
+}
+
+.giftIcon{
+    font-size:75px;
+    animation:bounce .7s infinite alternate;
+}
+
+@keyframes bounce{
+    from{transform:translateY(0)}
+    to{transform:translateY(-10px)}
+}
+
+.giftTitle{
+    color:var(--yellow);
+    font-size:22px;
+    margin:12px 0;
+}
+
+.giftReward{
+    color:white;
+    font-size:13px;
+    line-height:1.7;
+    margin:15px 0;
+}
+
+.claim{
+    padding:13px 35px;
+    background:#1b1702;
+    color:var(--yellow);
+    border:1px solid var(--yellow);
+}
+
+/* ================= TOAST ================= */
+
+#toast{
+    position:absolute;
+    top:53px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:300;
+    padding:10px 18px;
+    background:#04131e;
+    border:1px solid var(--blue);
+    color:var(--blue);
+    font-size:10px;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+}
+
+#toast.show{
+    opacity:1;
+}
+
+/* ================= GAME OVER ================= */
+
+#gameOver{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:11000;
+    align-items:center;
+    justify-content:center;
+    background:#000e;
+    padding:20px;
+}
+
+.overBox{
+    width:min(500px,100%);
+    padding:35px;
+    text-align:center;
+    background:#070d15;
+    border:1px solid var(--red);
+    box-shadow:0 0 50px #ff315833;
+}
+
+.overBox h1{
+    color:var(--red);
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.restart{
+    margin-top:22px;
+    padding:13px 30px;
+    border:1px solid var(--green);
+    background:transparent;
+    color:var(--green);
+}
+
+/* ================= MOBILE ================= */
+
+.mobileNav{
+    display:none;
+}
+
+.mobileSheet{
+    display:none;
+}
+
+@media(max-width:1000px){
+
+    body{
+        overflow:auto;
+    }
+
+    .dashboard{
+        display:block;
+        height:auto;
+    }
+
+    .left,
+    .right{
+        display:none;
+    }
+
+    .center{
+        height:calc(100vh - 126px);
+        min-height:680px;
+    }
+
+    .mobileNav{
+        position:fixed;
+        left:0;
+        right:0;
+        bottom:0;
+        height:62px;
+        z-index:1000;
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:5px;
+        padding:5px;
+        background:#050c12f7;
+        border-top:1px solid var(--line);
+    }
+
+    .mobileNav button{
+        border:1px solid #254b65;
+        background:#071525;
+        color:#9ab5c7;
+        font-size:8px;
+    }
+
+    .mobileSheet{
+        position:fixed;
+        display:none;
+        left:0;
+        right:0;
+        bottom:62px;
+        max-height:70vh;
+        z-index:800;
+        background:#050d17;
+        border:1px solid var(--line);
+        padding:14px;
+        overflow:auto;
+    }
+
+    .mobileSheet.open{
+        display:block;
+    }
+
+    .stats{
+        gap:6px;
+        font-size:8px;
+    }
+
+    .brand{
+        font-size:10px;
+    }
+}
+
+@media(max-width:480px){
+
+    .stats div:nth-child(2){
+        display:none;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .boot{
+        padding:25px 18px;
+    }
+
+    .incidentDesc{
+        font-size:8px;
+    }
+
+    .node{
+        transform:scale(.9);
+    }
+
+    .quizBox{
+        padding:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= START SCREEN ================= -->
+
+<div id="startScreen">
+<div class="boot">
+
+<div class="logo">
+CYBER <span>SHIELD</span>
+</div>
+
+<div class="sub">
+SOC ANALYST TRAINING ARENA
+</div>
+
+<div class="bootText">
+You are the first-line SOC analyst.<br><br>
+
+Monitor suspicious activity, investigate Indicators of
+Compromise (IOCs), identify attack types and contain
+threats before they reach the core server.
+
+<br><br>
+
+<b style="color:white">
+DETECT → TRIAGE → INVESTIGATE → ANALYZE → CONTAIN → RECOVER
+</b>
+</div>
+
+<div class="features">
+
+<div class="feature">
+🔎 IOC HUNTING<br>
+IP • Domain • Port • Hash
+</div>
+
+<div class="feature">
+🚨 INCIDENT RESPONSE<br>
+Brute Force • DDoS • Malware
+</div>
+
+<div class="feature">
+🧠 UNLIMITED QUIZ<br>
+Random Cyber Security Questions
+</div>
+
+<div class="feature">
+🎁 LEVEL REWARDS<br>
+Every Level Unlocks A Gift
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button class="btn" onclick="startGame()">
+▶ START SOC SHIFT
+</button>
+
+<button class="btn secondary" onclick="safeFullscreen()">
+⛶ FULLSCREEN
+</button>
+
+</div>
+
+<div class="warning">
+SIMULATED ENVIRONMENT • OFFLINE • NO REAL NETWORK ACCESS
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= GAME ================= -->
+
+<div id="game">
+
+<header class="topbar">
+
+<div>
+<div class="brand">
+⬢ CYBER SHIELD // SOC
+</div>
+
+<div class="live">
+LIVE SECURITY OPERATIONS
+</div>
+</div>
+
+<div class="stats">
+<div>LVL <b id="level">1</b></div>
+<div>XP <b id="xp">0</b></div>
+<div>SCORE <b id="score">0</b></div>
+<div>COMBO <b id="combo">x1</b></div>
+</div>
+
+<button class="topButton" onclick="safeFullscreen()">⛶</button>
+
+</header>
+
+
+<div class="dashboard">
+
+<!-- ================= LEFT ================= -->
+
+<aside class="left">
+
+<div class="title">SYSTEM HEALTH</div>
+
+<div class="meter">
+<div class="meterTop">
+<span>CORE SECURITY</span>
+<b id="securityText">100%</b>
+</div>
+<div class="bar">
+<div class="fill green" id="securityFill" style="width:100%"></div>
+</div>
+</div>
+
+<div class="meter">
+<div class="meterTop">
+<span>ALERT LEVEL</span>
+<b id="alertText">0%</b>
+</div>
+<div class="bar">
+<div class="fill red" id="alertFill" style="width:0%"></div>
+</div>
+</div>
+
+<div class="meter">
+<div class="meterTop">
+<span>ANALYST ENERGY</span>
+<b id="energyText">100%</b>
+</div>
+<div class="bar">
+<div class="fill blue" id="energyFill" style="width:100%"></div>
+</div>
+</div>
+
+<div class="rank">
+
+<div class="rankName" id="rank">
+TRAINEE ANALYST
+</div>
+
+<div class="xpSmall">
+Experience:
+<span id="xpSmall">0</span> XP
+</div>
+
+</div>
+
+<div class="title">SOC TOOLS</div>
+
+<button class="tool" onclick="firewall()">
+🛡 DEPLOY FIREWALL
+</button>
+
+<button class="tool" onclick="deepScan()">
+🔍 DEEP NETWORK SCAN
+</button>
+
+<button class="tool" onclick="empPulse()">
+⚡ EMERGENCY PULSE
+</button>
+
+<button class="tool" onclick="energyRestore()">
+🔋 ENERGY CELL
+</button>
+
+<div class="title" style="margin-top:18px">
+ANALYST BADGES
+</div>
+
+<div style="font-size:8px;line-height:2;color:#66869c">
+<div id="badge1">○ FIRST RESPONSE</div>
+<div id="badge2">○ IOC HUNTER</div>
+<div id="badge3">○ NO-HINT ANALYST</div>
+<div id="badge4">○ CRITICAL DEFENDER</div>
+<div id="badge5">○ SOC VETERAN</div>
+</div>
+
+</aside>
+
+
+<!-- ================= CENTER ================= -->
+
+<main class="center">
+
+<div class="centerHeader">
+
+<span>
+NETWORK TOPOLOGY // LIVE TELEMETRY
+</span>
+
+<span id="networkStatus" style="color:var(--green)">
+● NORMAL
+</span>
+
+</div>
+
+<div class="map">
+
+<div class="connection"
+style="width:230px;left:17%;top:100px;transform:rotate(22deg)">
+</div>
+
+<div class="connection"
+style="width:190px;left:45%;top:125px;transform:rotate(-18deg)">
+</div>
+
+<div class="connection"
+style="width:230px;left:25%;top:235px;transform:rotate(13deg)">
+</div>
+
+<div class="connection"
+style="width:200px;left:52%;top:240px;transform:rotate(-12deg)">
+</div>
+
+<div class="node" id="node1" style="left:7%;top:70px">
+<strong>01</strong>
+EDGE ROUTER
+</div>
+
+<div class="node" id="node2" style="left:40%;top:115px">
+<strong>02</strong>
+AUTH SERVER
+</div>
+
+<div class="node" id="node3" style="right:7%;top:70px">
+<strong>03</strong>
+DNS GATEWAY
+</div>
+
+<div class="node" id="node4" style="left:13%;top:250px">
+<strong>04</strong>
+DATABASE
+</div>
+
+<div class="node" id="node5" style="right:13%;top:250px">
+<strong>05</strong>
+BACKUP
+</div>
+
+<div class="packet" style="left:20%;top:105px"></div>
+<div class="packet" style="left:48%;top:135px;animation-delay:.7s"></div>
+
+<div class="server">
+
+<div class="serverHead">
+CORE-SERVER-01
+</div>
+
+<div class="serverBody">
+
+STATUS:
+<span class="online" id="serverStatus">
+● ONLINE
+</span>
+
+<br>
+
+FIREWALL:
+<span id="firewallStatus">
+ACTIVE
+</span>
+
+<br>
+
+ENCRYPTION:
+AES-256
+
+<br>
+
+TRAFFIC:
+<span id="traffic">
+NORMAL
+</span>
+
+</div>
+</div>
+
+</div>
+
+<div id="incidentCard"></div>
+
+<div id="toast"></div>
+
+</main>
+
+
+<!-- ================= RIGHT ================= -->
+
+<aside class="right">
+
+<div class="title">
+INCIDENT EVIDENCE
+</div>
+
+<div class="evidence" id="evidence">
+Waiting for telemetry...
+</div>
+
+<div class="title">
+RESPONSE COMMAND
+</div>
+
+<button class="action" onclick="investigate()">
+🔎 INVESTIGATE
+</button>
+
+<button class="action" onclick="analyze()">
+🧠 ANALYZE IOC
+</button>
+
+<button class="action" onclick="containThreat()">
+🔒 CONTAIN THREAT
+</button>
+
+<button class="action" onclick="isolateHost()">
+✂ ISOLATE HOST
+</button>
+
+<button class="action" onclick="blockConnection()">
+🚫 BLOCK CONNECTION
+</button>
+
+<button class="action" onclick="recoverSystem()">
+♻ RECOVER SYSTEM
+</button>
+
+<button class="action hint" onclick="showHint()">
+💡 ANALYST HINT
+</button>
+
+<div id="hintBox"></div>
+
+<div class="title" style="margin-top:15px">
+SOC EVENT LOG
+</div>
+
+<div class="log" id="log"></div>
+
+</aside>
+
+</div>
+
+
+<!-- ================= MOBILE ================= -->
+
+<div class="mobileNav">
+
+<button onclick="mobilePanel('evidence')">
+🔎<br>EVIDENCE
+</button>
+
+<button onclick="mobilePanel('actions')">
+⚔<br>ACTIONS
+</button>
+
+<button onclick="mobilePanel('tools')">
+🛡<br>TOOLS
+</button>
+
+<button onclick="mobilePanel('log')">
+📜<br>LOG
+</button>
+
+</div>
+
+<div id="mobileSheet" class="mobileSheet"></div>
+
+</div>
+
+
+<!-- ================= QUIZ ================= -->
+
+<div id="quiz">
+
+<div class="quizBox">
+
+<div class="quizTitle">
+🧠 SOC KNOWLEDGE CHECK
+</div>
+
+<div class="quizMode" id="quizMode">
+SELECT ANSWER MODE
+</div>
+
+<div class="quizQuestion" id="quizQuestion"></div>
+
+<div id="quizOptions"></div>
+
+<div class="quizFooter">
+
+<button onclick="answerWithoutHint()">
+⚡ WITHOUT HINT
+</button>
+
+<button onclick="answerWithHint()">
+💡 USE HINT
+</button>
+
+<button onclick="closeQuiz()">
+✕ CLOSE
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= GIFT ================= -->
+
+<div id="gift">
+
+<div class="giftBox">
+
+<div class="giftIcon">
+🎁
+</div>
+
+<div class="giftTitle">
+LEVEL REWARD UNLOCKED
+</div>
+
+<div id="giftLevel"
+style="color:var(--cyan);font-size:12px">
+LEVEL 2
+</div>
+
+<div class="giftReward" id="giftReward">
+Reward unlocked!
+</div>
+
+<button class="claim" onclick="claimGift()">
+CLAIM GIFT
+</button>
+
+</div>
+</div>
+
+
+<!-- ================= GAME OVER ================= -->
+
+<div id="gameOver">
+
+<div class="overBox">
+
+<h1>CORE BREACHED</h1>
+
+<p>
+The incident reached the core server.
+</p>
+
+<p style="margin-top:10px;color:#7897ad">
+Final Score:
+<b id="finalScore">0</b>
+</p>
+
+<button class="restart" onclick="restartGame()">
+↻ RESTART SOC SHIFT
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   GAME STATE
+========================================================= */
+
+let score = 0;
+let xp = 0;
+let level = 1;
+let combo = 1;
+
+let security = 100;
+let alertLevel = 0;
+let energy = 100;
+
+let incident = null;
+
+let investigated = false;
+let analyzed = false;
+let contained = false;
+let hintUsed = false;
+
+let timer = null;
+let attackTime = 100;
+
+let questionIndex = 0;
+let answeredQuestions = 0;
+
+let giftUnlocked = false;
+
+const ranks = [
+    "TRAINEE ANALYST",
+    "JUNIOR SOC ANALYST",
+    "SOC ANALYST",
+    "INCIDENT RESPONDER",
+    "THREAT HUNTER",
+    "SOC SPECIALIST",
+    "SENIOR SOC ANALYST",
+    "BLUE TEAM OPERATIVE",
+    "CYBER DEFENDER",
+    "SOC COMMANDER",
+    "THREAT INTELLIGENCE LEAD",
+    "CYBER SECURITY EXPERT"
+];
+
+
+/* =========================================================
+   INCIDENT DATABASE
+========================================================= */
+
+const incidents = [
+
+{
+    name:"BRUTE FORCE ATTACK",
+    type:"Authentication Attack",
+    severity:"HIGH",
+    description:"Multiple failed authentication attempts detected against AUTH-SERVER.",
+    ip:"185.91.24.77",
+    domain:"login-secure-check.net",
+    port:"22 / SSH",
+    hash:"N/A",
+    target:"AUTH SERVER",
+    answer:"bruteforce"
+},
+
+{
+    name:"DDoS TRAFFIC SPIKE",
+    type:"Availability Attack",
+    severity:"CRITICAL",
+    description:"Abnormal traffic volume detected from multiple external sources.",
+    ip:"Multiple Sources",
+    domain:"api-core.example",
+    port:"443 / HTTPS",
+    hash:"N/A",
+    target:"EDGE ROUTER",
+    answer:"ddos"
+},
+
+{
+    name:"MALWARE BEACON",
+    type:"Malware Activity",
+    severity:"CRITICAL",
+    description:"Suspicious outbound connection detected from internal workstation.",
+    ip:"45.77.19.201",
+    domain:"update-service-check.xyz",
+    port:"8080",
+    hash:"8f14e45fceea167a5a36dedd4bea2543",
+    target:"DATABASE",
+    answer:"malware"
+},
+
+{
+    name:"PORT SCANNING",
+    type:"Reconnaissance",
+    severity:"MEDIUM",
+    description:"Sequential connection attempts detected against multiple services.",
+    ip:"103.22.81.44",
+    domain:"unknown",
+    port:"21,22,23,80,443",
+    hash:"N/A",
+    target:"EDGE ROUTER",
+    answer:"scan"
+},
+
+{
+    name:"PHISHING CAMPAIGN",
+    type:"Social Engineering",
+    severity:"HIGH",
+    description:"Multiple users received suspicious credential harvesting links.",
+    ip:"91.204.17.12",
+    domain:"microsoft-login-security.example",
+    port:"443",
+    hash:"N/A",
+    target:"AUTH SERVER",
+    answer:"phishing"
+}
+
+];
+
+
+/* =========================================================
+   QUIZ DATABASE
+========================================================= */
+
+const questions = [
+
+{
+q:"Which protocol translates a domain name into an IP address?",
+a:["DNS","ARP","FTP","SSH"],
+correct:0,
+explain:"DNS resolves domain names such as example.com into IP addresses."
+},
+
+{
+q:"Which OSI layer is responsible for routing?",
+a:["Physical","Data Link","Network","Application"],
+correct:2,
+explain:"The Network layer handles logical addressing and routing."
+},
+
+{
+q:"What does CIA stand for in cybersecurity?",
+a:["Control, Internet, Access","Confidentiality, Integrity, Availability","Cyber Intelligence Analysis","Central Information Access"],
+correct:1,
+explain:"CIA is the basic information-security triad."
+},
+
+{
+q:"Which attack attempts many passwords against an account?",
+a:["Brute Force","DDoS","ARP Spoofing","SQL Backup"],
+correct:0,
+explain:"Brute-force attacks repeatedly try passwords or credentials."
+},
+
+{
+q:"Which device primarily forwards packets between networks?",
+a:["Hub","Router","Repeater","Patch Panel"],
+correct:1,
+explain:"A router forwards packets between different networks."
+},
+
+{
+q:"What does IDS stand for?",
+a:["Internet Data System","Intrusion Detection System","Internal Domain Service","Identity Detection Software"],
+correct:1,
+explain:"IDS monitors activity and detects suspicious or malicious events."
+},
+
+{
+q:"Which protocol is connection-oriented?",
+a:["UDP","TCP","ICMP","ARP"],
+correct:1,
+explain:"TCP establishes a connection and provides reliable delivery."
+},
+
+{
+q:"What is the main purpose of a firewall?",
+a:["Increase monitor brightness","Filter network traffic","Create passwords","Compress files"],
+correct:1,
+explain:"A firewall allows or blocks traffic according to security rules."
+},
+
+{
+q:"Which port is commonly associated with HTTPS?",
+a:["21","22","80","443"],
+correct:3,
+explain:"HTTPS commonly uses TCP port 443."
+},
+
+{
+q:"What does IOC mean in cybersecurity?",
+a:["Internet Operating Code","Indicator of Compromise","Internal Online Connection","Identity Operation Control"],
+correct:1,
+explain:"An IOC is evidence that may indicate a security compromise."
+},
+
+{
+q:"Which tool is commonly used to capture network packets?",
+a:["Wireshark","Notepad","Paint","Calculator"],
+correct:0,
+explain:"Wireshark is a network protocol analyzer."
+},
+
+{
+q:"What is phishing?",
+a:["A backup method","A social-engineering attack","A routing protocol","A file system"],
+correct:1,
+explain:"Phishing tricks users into revealing information or performing unsafe actions."
+},
+
+{
+q:"Which attack floods a target with excessive traffic?",
+a:["DDoS","Brute Force","Phishing","Hashing"],
+correct:0,
+explain:"DDoS attempts to overwhelm a service with traffic."
+},
+
+{
+q:"What does SIEM stand for?",
+a:["Security Information and Event Management","System Internet Encryption Manager","Secure Internal Email Machine","Security Internet Endpoint Monitor"],
+correct:0,
+explain:"SIEM collects, correlates and analyzes security events."
+},
+
+{
+q:"Which is an example of an IPv4 address?",
+a:["192.168.1.10","GG:12:ZZ","https://site","443/TCP"],
+correct:0,
+explain:"IPv4 addresses contain four decimal octets."
+},
+
+{
+q:"What is encryption?",
+a:["Deleting data","Converting readable data into protected form","Increasing bandwidth","Scanning ports"],
+correct:1,
+explain:"Encryption transforms plaintext into ciphertext using an algorithm and key."
+},
+
+{
+q:"Which protocol maps an IP address to a MAC address on a local network?",
+a:["ARP","DNS","HTTP","FTP"],
+correct:0,
+explain:"ARP resolves IPv4 addresses to MAC addresses on local networks."
+},
+
+{
+q:"What is malware?",
+a:["Malicious software","Network cable","Security policy","Database table"],
+correct:0,
+explain:"Malware is software designed to damage, disrupt, spy on or gain unauthorized access."
+},
+
+{
+q:"What is the purpose of hashing?",
+a:["One-way data transformation","Routing packets","Connecting Wi-Fi","Opening ports"],
+correct:0,
+explain:"Cryptographic hashing creates a fixed-size digest and is designed to be one-way."
+},
+
+{
+q:"Which OSI layer uses MAC addresses?",
+a:["Physical","Data Link","Network","Session"],
+correct:1,
+explain:"MAC addressing is associated with the Data Link layer."
+}
+
+];
+
+
+/* =========================================================
+   START GAME
+========================================================= */
+
+function startGame(){
+
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("game").style.display="block";
+
+    loadProgress();
+
+    addLog("SOC SHIFT INITIALIZED","info");
+    addLog("Secure telemetry channel established","good");
+    addLog("Threat monitoring active","info");
+
+    updateUI();
+
+    setTimeout(newIncident,700);
+}
+
+
+/* =========================================================
+   INCIDENT
+========================================================= */
+
+function newIncident(){
+
+    clearInterval(timer);
+
+    incident = incidents[Math.floor(Math.random()*incidents.length)];
+
+    investigated=false;
+    analyzed=false;
+    contained=false;
+    hintUsed=false;
+
+    attackTime=100;
+
+    document.getElementById("hintBox").innerHTML="";
+    document.getElementById("evidence").innerHTML=
+        "Waiting for analyst investigation...";
+
+    document.getElementById("incidentCard").innerHTML=`
+
+        <div class="incidentHeader">
+
+            <div class="incidentName">
+                🚨 ${incident.name}
+            </div>
+
+            <div class="severity">
+                ${incident.severity}
+            </div>
+
+        </div>
+
+        <div class="incidentDesc">
+            ${incident.description}
+        </div>
+
+        <div class="attackTimer">
+            <div class="attackFill" id="attackFill"></div>
+        </div>
+    `;
+
+    document.getElementById("networkStatus").innerText="● THREAT DETECTED";
+    document.getElementById("networkStatus").style.color="var(--red)";
+
+    document.getElementById("traffic").innerText="SUSPICIOUS";
+    document.getElementById("traffic").className="dangerText";
+
+    const target = getTargetNode();
+
+    if(target){
+        target.classList.add("danger");
+    }
+
+    addLog(
+        "ALERT: "+incident.name+" detected",
+        "bad"
+    );
+
+    startAttackTimer();
+}
+
+
+/* =========================================================
+   ATTACK TIMER
+========================================================= */
+
+function startAttackTimer(){
+
+    timer=setInterval(()=>{
+
+        attackTime-=0.5;
+
+        const fill=document.getElementById("attackFill");
+
+        if(fill){
+            fill.style.width=Math.max(0,attackTime)+"%";
+        }
+
+        if(attackTime<=0){
+
+            clearInterval(timer);
+
+            security-=20;
+            alertLevel+=20;
+
+            security=Math.max(0,security);
+            alertLevel=Math.min(100,alertLevel);
+
+            updateUI();
+
+            addLog(
+                "Incident damage reached core security",
+                "bad"
+            );
+
+            if(security<=0){
+
+                gameOver();
+                return;
+            }
+
+            newIncident();
+        }
+
+    },300);
+}
+
+
+/* =========================================================
+   INVESTIGATE
+========================================================= */
+
+function investigate(){
+
+    if(!incident)return;
+
+    if(investigated){
+        toast("Already investigated");
+        return;
+    }
+
+    if(energy<5){
+        toast("Not enough analyst energy");
+        return;
+    }
+
+    energy-=5;
+    investigated=true;
+
+    document.getElementById("evidence").innerHTML=`
+
+        <div class="row">
+            <span>TYPE</span>
+            <span>${incident.type}</span>
+        </div>
+
+        <div class="row">
+            <span>SOURCE IP</span>
+            <span>${incident.ip}</span>
+        </div>
+
+        <div class="row">
+            <span>DOMAIN</span>
+            <span>${incident.domain}</span>
+        </div>
+
+        <div class="row">
+            <span>PORT</span>
+            <span>${incident.port}</span>
+        </div>
+
+        <div class="row">
+            <span>HASH</span>
+            <span>${incident.hash}</span>
+        </div>
+
+        <div class="row">
+            <span>TARGET</span>
+            <span>${incident.target}</span>
+        </div>
+    `;
+
+    addXP(10);
+
+    addLog("IOC evidence collected","good");
+
+    updateUI();
+}
+
+
+/* =========================================================
+   ANALYZE
+========================================================= */
+
+function analyze(){
+
+    if(!investigated){
+        toast("Investigate the incident first");
+        return;
+    }
+
+    if(analyzed){
+        toast("IOC already analyzed");
+        return;
+    }
+
+    analyzed=true;
+
+    addXP(20);
+
+    addLog(
+        "IOC analysis completed: "+incident.type,
+        "info"
+    );
+
+    openQuiz();
+
+    updateUI();
+}
+
+
+/* =========================================================
+   CONTAIN
+========================================================= */
+
+function containThreat(){
+
+    if(!investigated || !analyzed){
+        toast("Investigate and analyze first");
+        return;
+    }
+
+    if(contained){
+        toast("Threat already contained");
+        return;
+    }
+
+    contained=true;
+
+    clearInterval(timer);
+
+    const reward=50*combo;
+
+    score+=reward;
+    xp+=40;
+    combo++;
+
+    security=Math.min(100,security+8);
+    alertLevel=Math.max(0,alertLevel-25);
+
+    energy=Math.max(0,energy-10);
+
+    resetNodes();
+
+    document.getElementById("networkStatus").innerText="● NORMAL";
+    document.getElementById("networkStatus").style.color="var(--green)";
+
+    document.getElementById("traffic").innerText="NORMAL";
+    document.getElementById("traffic").className="online";
+
+    addLog(
+        "THREAT CONTAINED +"+reward+" SCORE",
+        "good"
+    );
+
+    toast("THREAT CONTAINED +"+reward);
+
+    updateUI();
+
+    setTimeout(()=>{
+
+        if(levelUpCheck()){
+            return;
+        }
+
+        newIncident();
+
+    },900);
+}
+
+
+/* =========================================================
+   ISOLATE
+========================================================= */
+
+function isolateHost(){
+
+    if(!investigated){
+        toast("Investigate first");
+        return;
+    }
+
+    energy-=8;
+
+    alertLevel=Math.max(0,alertLevel-10);
+
+    addXP(15);
+
+    addLog(
+        "Host isolated from network",
+        "warn"
+    );
+
+    toast("HOST ISOLATED");
+
+    updateUI();
+}
+
+
+/* =========================================================
+   BLOCK
+========================================================= */
+
+function blockConnection(){
+
+    if(!investigated){
+        toast("Investigate the IOC first");
+        return;
+    }
+
+    energy-=6;
+
+    alertLevel=Math.max(0,alertLevel-8);
+
+    addXP(12);
+
+    addLog(
+        "Malicious connection blocked",
+        "good"
+    );
+
+    toast("CONNECTION BLOCKED");
+
+    updateUI();
+}
+
+
+/* =========================================================
+   RECOVER
+========================================================= */
+
+function recoverSystem(){
+
+    security=Math.min(100,security+15);
+    alertLevel=Math.max(0,alertLevel-15);
+
+    energy=Math.max(0,energy-10);
+
+    addXP(15);
+
+    addLog(
+        "System recovery procedure executed",
+        "good"
+    );
+
+    toast("SYSTEM RECOVERED");
+
+    updateUI();
+}
+
+
+/* =========================================================
+   FIREWALL
+========================================================= */
+
+function firewall(){
+
+    if(energy<10){
+        toast("Not enough energy");
+        return;
+    }
+
+    energy-=10;
+
+    security=Math.min(100,security+10);
+
+    document.getElementById("firewallStatus").innerText="HARDENED";
+
+    addXP(10);
+
+    addLog(
+        "Firewall rules hardened",
+        "good"
+    );
+
+    toast("FIREWALL HARDENED");
+
+    updateUI();
+}
+
+
+/* =========================================================
+   DEEP SCAN
+========================================================= */
+
+function deepScan(){
+
+    if(energy<15){
+        toast("Not enough energy");
+        return;
+    }
+
+    energy-=15;
+
+    addXP(15);
+
+    document.querySelectorAll(".node").forEach(n=>{
+        n.classList.add("scan");
+
+        setTimeout(()=>{
+            n.classList.remove("scan");
+        },1200);
+    });
+
+    addLog(
+        "Deep network scan completed",
+        "info"
+    );
+
+    toast("NETWORK SCAN COMPLETE");
+
+    updateUI();
+}
+
+
+/* =========================================================
+   EMERGENCY PULSE
+========================================================= */
+
+function empPulse(){
+
+    if(energy<25){
+        toast("Not enough energy");
+        return;
+    }
+
+    energy-=25;
+
+    alertLevel=Math.max(0,alertLevel-25);
+    security=Math.min(100,security+12);
+
+    addXP(20);
+
+    addLog(
+        "Emergency containment pulse activated",
+        "warn"
+    );
+
+    toast("EMERGENCY PULSE");
+
+    updateUI();
+}
+
+
+/* =========================================================
+   ENERGY
+========================================================= */
+
+function energyRestore(){
+
+    energy=Math.min(100,energy+30);
+
+    addLog(
+        "Analyst energy restored",
+        "good"
+    );
+
+    toast("ENERGY +30");
+
+    updateUI();
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+function openQuiz(){
+
+    const q=
+        questions[
+            Math.floor(Math.random()*questions.length)
+        ];
+
+    questionIndex++;
+
+    hintUsed=false;
+
+    document.getElementById("quizQuestion").innerText=
+        q.q;
+
+    document.getElementById("quizMode").innerText=
+        "QUESTION #"+questionIndex+
+        " // CHOOSE WITHOUT HINT OR USE ANALYST HINT";
+
+    const box=document.getElementById("quizOptions");
+
+    box.innerHTML="";
+
+    q.a.forEach((answer,index)=>{
+
+        const btn=document.createElement("button");
+
+        btn.className="quizOption";
+
+        btn.innerText=
+            String.fromCharCode(65+index)+". "+answer;
+
+        btn.onclick=()=>{
+            answerQuiz(index,q,btn);
+        };
+
+        box.appendChild(btn);
+
+    });
+
+    document.getElementById("quiz").style.display="flex";
+}
+
+
+/* =========================================================
+   QUIZ ANSWER
+========================================================= */
+
+function answerQuiz(index,q,button){
+
+    const options=
+        document.querySelectorAll(".quizOption");
+
+    options.forEach(x=>{
+        x.disabled=true;
+    });
+
+    if(index===q.correct){
+
+        button.classList.add("correct");
+
+        let reward=hintUsed ? 10 : 25;
+
+        score+=reward;
+        xp+=reward;
+
+        answeredQuestions++;
+
+        if(!hintUsed){
+            combo++;
+            document.getElementById("badge3").innerText=
+                "✓ NO-HINT ANALYST";
+        }
+
+        addLog(
+            "Quiz correct +"+reward+" XP",
+            "good"
+        );
+
+        toast("CORRECT +"+reward+" XP");
+
+        updateUI();
+
+        setTimeout(()=>{
+            closeQuiz();
+        },900);
+
+    }else{
+
+        button.classList.add("wrong");
+
+        combo=1;
+        security-=5;
+
+        addLog(
+            "Quiz answer incorrect",
+            "bad"
+        );
+
+        toast("INCORRECT");
+
+        updateUI();
+
+        setTimeout(()=>{
+            closeQuiz();
+        },1000);
+    }
+}
+
+
+/* =========================================================
+   HINT
+========================================================= */
+
+function answerWithHint(){
+
+    if(hintUsed){
+        toast("Hint already used");
+        return;
+    }
+
+    hintUsed=true;
+
+    const q=
+        questions[
+            Math.floor(
+                Math.random()*questions.length
+            )
+        ];
+
+    /*
+       Current quiz question is read from the UI.
+       Find matching question.
+    */
+
+    const current=
+        questions.find(
+            item=>item.q===
+            document.getElementById("quizQuestion").innerText
+        );
+
+    if(!current)return;
+
+    const wrongIndexes=
+        current.a
+        .map((_,i)=>i)
+        .filter(i=>i!==current.correct);
+
+    const remove=
+        wrongIndexes[
+            Math.floor(Math.random()*wrongIndexes.length)
+        ];
+
+    const options=
+        document.querySelectorAll(".quizOption");
+
+    options[remove].style.opacity=".35";
+    options[remove].disabled=true;
+
+    document.getElementById("quizMode").innerText=
+        "💡 HINT ACTIVE // ONE WRONG OPTION REMOVED";
+
+    addLog(
+        "Analyst hint used",
+        "warn"
+    );
+}
+
+
+/* =========================================================
+   WITHOUT HINT
+========================================================= */
+
+function answerWithoutHint(){
+
+    hintUsed=false;
+
+    document.getElementById("quizMode").innerText=
+        "⚡ NO-HINT MODE // FULL XP REWARD";
+
+    toast("NO-HINT MODE ACTIVE");
+}
+
+
+/* =========================================================
+   CLOSE QUIZ
+========================================================= */
+
+function closeQuiz(){
+
+    document.getElementById("quiz").style.display="none";
+}
+
+
+/* =========================================================
+   LEVEL SYSTEM
+========================================================= */
+
+function addXP(amount){
+
+    xp+=amount;
+
+    levelUpCheck();
+
+    updateUI();
+}
+
+
+function requiredXP(){
+
+    /*
+       Unlimited scaling:
+       Level 1 = 100
+       Level 2 = 150
+       Level 3 = 200
+       ...
+    */
+
+    return 100+(level-1)*50;
+}
+
+
+function levelUpCheck(){
+
+    let leveled=false;
+
+    while(xp>=requiredXP()){
+
+        xp-=requiredXP();
+
+        level++;
+
+        leveled=true;
+
+        combo=1;
+
+        security=100;
+        alertLevel=0;
+        energy=100;
+
+        unlockBadge();
+
+        saveProgress();
+
+        showGift();
+
+    }
+
+    updateUI();
+
+    return leveled;
+}
+
+
+/* =========================================================
+   GIFT SYSTEM
+========================================================= */
+
+function showGift(){
+
+    giftUnlocked=true;
+
+    const rewards=[
+        "🛡 FIREWALL BOOST — Security restored to 100%",
+        "⚡ ENERGY CORE — Analyst energy restored",
+        "🔎 IOC HUNTER PACK — Bonus XP unlocked",
+        "🎯 PRECISION MODULE — Score multiplier improved",
+        "💎 CYBER CREDITS — Special analyst reward",
+        "🧠 THREAT INTEL PACK — Knowledge bonus",
+        "👑 ELITE SOC ACCESS — Veteran status unlocked"
+    ];
+
+    const reward=
+        rewards[
+            (level-2)%rewards.length
+        ];
+
+    document.getElementById("giftLevel").innerText=
+        "LEVEL "+level+" REWARD";
+
+    document.getElementById("giftReward").innerText=
+        reward;
+
+    document.getElementById("gift").style.display="flex";
+
+    addLog(
+        "LEVEL "+level+" REWARD UNLOCKED",
+        "good"
+    );
+}
+
+
+function claimGift(){
+
+    const rewards=[
+        "FIREWALL BOOST",
+        "ENERGY CORE",
+        "IOC HUNTER PACK",
+        "PRECISION MODULE",
+        "CYBER CREDITS",
+        "THREAT INTEL PACK",
+        "ELITE SOC ACCESS"
+    ];
+
+    const reward=
+        rewards[
+            (level-2)%rewards.length
+        ];
+
+    if(reward==="FIREWALL BOOST"){
+        security=100;
+    }
+
+    else if(reward==="ENERGY CORE"){
+        energy=100;
+    }
+
+    else if(reward==="IOC HUNTER PACK"){
+        xp+=50;
+    }
+
+    else if(reward==="PRECISION MODULE"){
+        score+=100;
+    }
+
+    else if(reward==="CYBER CREDITS"){
+        score+=250;
+    }
+
+    else if(reward==="THREAT INTEL PACK"){
+        xp+=100;
+    }
+
+    else{
+        score+=500;
+        xp+=100;
+    }
+
+    document.getElementById("gift").style.display="none";
+
+    giftUnlocked=false;
+
+    saveProgress();
+
+    updateUI();
+
+    toast("GIFT CLAIMED 🎁");
+}
+
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+function unlockBadge(){
+
+    if(level>=2){
+        document.getElementById("badge1").innerText=
+            "✓ FIRST RESPONSE";
+    }
+
+    if(answeredQuestions>=5){
+        document.getElementById("badge2").innerText=
+            "✓ IOC HUNTER";
+    }
+
+    if(level>=5){
+        document.getElementById("badge4").innerText=
+            "✓ CRITICAL DEFENDER";
+    }
+
+    if(level>=10){
+        document.getElementById("badge5").innerText=
+            "✓ SOC VETERAN";
+    }
+}
+
+
+/* =========================================================
+   UI
+========================================================= */
+
+function updateUI(){
+
+    document.getElementById("level").innerText=level;
+    document.getElementById("xp").innerText=xp;
+    document.getElementById("xpSmall").innerText=xp;
+    document.getElementById("score").innerText=score;
+    document.getElementById("combo").innerText="x"+combo;
+
+    document.getElementById("securityText").innerText=
+        Math.round(security)+"%";
+
+    document.getElementById("securityFill").style.width=
+        security+"%";
+
+    document.getElementById("alertText").innerText=
+        Math.round(alertLevel)+"%";
+
+    document.getElementById("alertFill").style.width=
+        alertLevel+"%";
+
+    document.getElementById("energyText").innerText=
+        Math.round(energy)+"%";
+
+    document.getElementById("energyFill").style.width=
+        energy+"%";
+
+    const rankIndex=
+        Math.min(
+            ranks.length-1,
+            Math.floor((level-1)/2)
+        );
+
+    document.getElementById("rank").innerText=
+        ranks[rankIndex];
+
+    unlockBadge();
+}
+
+
+/* =========================================================
+   NODE FUNCTIONS
+========================================================= */
+
+function getTargetNode(){
+
+    if(!incident)return null;
+
+    const names={
+        "EDGE ROUTER":"node1",
+        "AUTH SERVER":"node2",
+        "DNS GATEWAY":"node3",
+        "DATABASE":"node4",
+        "BACKUP":"node5"
+    };
+
+    return document.getElementById(
+        names[incident.target]
+    );
+}
+
+
+function resetNodes(){
+
+    document.querySelectorAll(".node")
+        .forEach(node=>{
+            node.classList.remove("danger");
+            node.classList.remove("scan");
+        });
+}
+
+
+/* =========================================================
+   LOG
+========================================================= */
+
+function addLog(message,type="info"){
+
+    const log=document.getElementById("log");
+
+    const line=document.createElement("div");
+
+    line.className="logLine";
+
+    const time=
+        new Date().toLocaleTimeString();
+
+    line.innerHTML=
+        `<span class="time">[${time}]</span>
+         <span class="${type}"> ${message}</span>`;
+
+    log.prepend(line);
+
+    while(log.children.length>80){
+        log.removeChild(log.lastChild);
+    }
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function toast(message){
+
+    const el=document.getElementById("toast");
+
+    el.innerText=message;
+
+    el.classList.add("show");
+
+    setTimeout(()=>{
+        el.classList.remove("show");
+    },1400);
+}
+
+
+/* =========================================================
+   FULLSCREEN
+========================================================= */
+
+function safeFullscreen(){
+
+    if(!document.fullscreenElement){
+
+        document.documentElement
+            .requestFullscreen()
+            .catch(()=>{});
+
+    }else{
+
+        document.exitFullscreen()
+            .catch(()=>{});
+    }
+}
+
+
+/* =========================================================
+   GAME OVER
+========================================================= */
+
+function gameOver(){
+
+    clearInterval(timer);
+
+    document.getElementById("finalScore").innerText=
+        score;
+
+    document.getElementById("gameOver").style.display=
+        "flex";
+
+    addLog(
+        "CORE SERVER BREACHED",
+        "bad"
+    );
+}
+
+
+function restartGame(){
+
+    localStorage.removeItem("cyberShieldSave");
+
+    location.reload();
+}
+
+
+/* =========================================================
+   MOBILE PANEL
+========================================================= */
+
+function mobilePanel(type){
+
+    const sheet=
+        document.getElementById("mobileSheet");
+
+    if(sheet.classList.contains("open")){
+        sheet.classList.remove("open");
+        return;
+    }
+
+    if(type==="evidence"){
+
+        sheet.innerHTML=`
+            <div class="title">INCIDENT EVIDENCE</div>
+            ${document.getElementById("evidence").innerHTML}
+        `;
+
+    }
+
+    else if(type==="actions"){
+
+        sheet.innerHTML=`
+            <div class="title">RESPONSE COMMAND</div>
+
+            <button class="action"
+            onclick="investigate()">🔎 INVESTIGATE</button>
+
+            <button class="action"
+            onclick="analyze()">🧠 ANALYZE IOC</button>
+
+            <button class="action"
+            onclick="containThreat()">🔒 CONTAIN THREAT</button>
+
+            <button class="action"
+            onclick="isolateHost()">✂ ISOLATE HOST</button>
+
+            <button class="action"
+            onclick="blockConnection()">🚫 BLOCK CONNECTION</button>
+
+            <button class="action"
+            onclick="recoverSystem()">♻ RECOVER SYSTEM</button>
+
+            <button class="action hint"
+            onclick="showHint()">💡 ANALYST HINT</button>
+        `;
+
+    }
+
+    else if(type==="tools"){
+
+        sheet.innerHTML=`
+            <div class="title">SOC TOOLS</div>
+
+            <button class="tool"
+            onclick="firewall()">🛡 DEPLOY FIREWALL</button>
+
+            <button class="tool"
+            onclick="deepScan()">🔍 DEEP NETWORK SCAN</button>
+
+            <button class="tool"
+            onclick="empPulse()">⚡ EMERGENCY PULSE</button>
+
+            <button class="tool"
+            onclick="energyRestore()">🔋 ENERGY CELL</button>
+        `;
+
+    }
+
+    else{
+
+        sheet.innerHTML=`
+            <div class="title">SOC EVENT LOG</div>
+            ${document.getElementById("log").innerHTML}
+        `;
+    }
+
+    sheet.classList.add("open");
+}
+
+
+/* =========================================================
+   HINT FOR INCIDENT
+========================================================= */
+
+function showHint(){
+
+    if(!incident){
+        toast("No active incident");
+        return;
+    }
+
+    const hints={
+        bruteforce:
+            "Look for repeated failed login attempts and SSH authentication activity.",
+
+        ddos:
+            "Look for an abnormal traffic spike coming from many sources.",
+
+        malware:
+            "Look for suspicious outbound connections and unusual domains.",
+
+        scan:
+            "Look for sequential connection attempts across many ports.",
+
+        phishing:
+            "Look for suspicious credential-harvesting links and fake login domains."
+    };
+
+    document.getElementById("hintBox").innerHTML=`
+        <div style="
+            border:1px solid #66541b;
+            color:var(--yellow);
+            padding:10px;
+            margin-bottom:10px;
+            font-size:8px;
+            line-height:1.6;
+        ">
+        💡 ${hints[incident.answer]}
+        </div>
+    `;
+
+    hintUsed=true;
+
+    addLog(
+        "Incident hint used",
+        "warn"
+    );
+}
+
+
+/* =========================================================
+   SAVE / LOAD
+========================================================= */
+
+function saveProgress(){
+
+    const data={
+        score,
+        xp,
+        level,
+        combo,
+        security,
+        alertLevel,
+        energy,
+        answeredQuestions
+    };
+
+    localStorage.setItem(
+        "cyberShieldSave",
+        JSON.stringify(data)
+    );
+}
+
+
+function loadProgress(){
+
+    const raw=
+        localStorage.getItem("cyberShieldSave");
+
+    if(!raw)return;
+
+    try{
+
+        const data=JSON.parse(raw);
+
+        score=data.score||0;
+        xp=data.xp||0;
+        level=data.level||1;
+        combo=data.combo||1;
+        security=
+            data.security===undefined
+            ?100
+            :data.security;
+
+        alertLevel=data.alertLevel||0;
+
+        energy=
+            data.energy===undefined
+            ?100
+            :data.energy;
+
+        answeredQuestions=
+            data.answeredQuestions||0;
+
+    }catch(e){
+
+        console.log("Save load failed");
+
+    }
+}
+
+
+/* =========================================================
+   AUTO SAVE
+========================================================= */
+
+setInterval(()=>{
+    saveProgress();
+},5000);
+
+</script>
+
+</body>
+</html>
